@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Navy dark background */
+    --background: 1 0 0;
+    --foreground: 0.15 0.01 265;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.01 265;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.01 265;
+    /* Primary = dark navy */
+    --primary: 0.18 0.07 255;
+    --primary-foreground: 1 0 0;
+    /* Secondary = light tint */
+    --secondary: 0.97 0.005 250;
+    --secondary-foreground: 0.18 0.07 255;
+    --muted: 0.97 0.005 250;
+    --muted-foreground: 0.52 0.01 265;
+    /* Accent = gold */
+    --accent: 0.75 0.15 65;
+    --accent-foreground: 0.15 0.01 265;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    --border: 0.9 0.005 250;
+    --input: 0.9 0.005 250;
+    --ring: 0.75 0.15 65;
+    --chart-1: 0.75 0.15 65;
+    --chart-2: 0.18 0.07 255;
+    --chart-3: 0.6 0.12 255;
+    --chart-4: 0.8 0.12 70;
+    --chart-5: 0.5 0.1 250;
+    --sidebar: 0.18 0.07 255;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.75 0.15 65;
+    --sidebar-primary-foreground: 0.15 0.01 265;
+    --sidebar-accent: 0.22 0.07 255;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.25 0.06 255;
+    --sidebar-ring: 0.75 0.15 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+/* ===== CUSTOM SCHOOL STYLES ===== */
+
+/* Ticker animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.ticker-content {
+  animation: ticker-scroll 28s linear infinite;
+  white-space: nowrap;
+}
+.ticker-content:hover {
+  animation-play-state: paused;
+}
+
+/* Hero slider */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Floating WhatsApp pulse */
+@keyframes wa-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2s ease-in-out infinite;
+}
+
+/* Gallery hover */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.gallery-item img {
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Nav scrolled shadow */
+.nav-scrolled {
+  box-shadow: 0 4px 24px rgba(11, 29, 58, 0.3);
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #f4a536, #f9b233);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section heading underline */
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #f4a536, #f9b233);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+/* Stats count animation */
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.stat-animated {
+  animation: count-up 0.6s ease forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f3f5f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #0b1d3a;
+  border-radius: 3px;
+}
